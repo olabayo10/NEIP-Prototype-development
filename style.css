@@ -1,0 +1,126 @@
+:root,
+[data-theme="dark"] {
+  --bg: #1f1e24;
+  --surface: #2a2930;
+  --surface-2: #33323a;
+  --border: #3d3c45;
+  --text: #f2f0ea;
+  --muted: #a09eaa;
+  --accent: #5ad1b8;
+  --accent-2: #f2b95a;
+  --bad: #ef7b6b;
+  --bar-track: #3a3942;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+[data-theme="light"] {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece5;
+  --border: #e0dcd2;
+  --text: #1f1e24;
+  --muted: #6d6b76;
+  --accent: #14907a;
+  --accent-2: #c98a1a;
+  --bad: #c9503f;
+  --bar-track: #e6e2d8;
+  --shadow: 0 1px 2px rgba(31, 30, 36, 0.06);
+}
+
+:root {
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*{ 
+  box-sizing: border-box; 
+}
+html, body{ 
+  margin: 0; 
+}
+body{
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+code{ 
+  background: var(--surface-2); 
+  padding: 1px 6px; 
+  border-radius: 6px; 
+  font-size: 0.9em; 
+}
+
+.container{
+  max-width: 960px; 
+  margin: 0 auto; 
+  padding: 0 16px; 
+}
+main.container{ 
+  padding-bottom: 40px;
+}
+section{ 
+  margin-top: 24px; 
+}
+
+.header{ 
+  border-bottom: 1px solid var(--border); 
+  padding: 18px 0 14px; 
+}
+.header-inner{ 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-end; 
+  gap: 12px; 
+  flex-wrap: wrap; 
+}
+.header-actions{ 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+}
+.title{ 
+  margin: 2px 0 0; 
+  font-size: 1.5rem; 
+  font-weight: 700; 
+  letter-spacing: -0.01em; 
+}
+.label{
+  margin: 0 0 10px; 
+  font-size: 0.72rem; 
+  font-weight: 600;
+  letter-spacing: 0.12em; 
+  text-transform: uppercase; 
+  color: var(--muted);
+}
+.header .label{ 
+  margin: 0; 
+}
+.nav{ 
+  display: flex; gap: 4px; 
+}
+.nav button{
+  background: none; 
+  border: 0; 
+  font: inherit; 
+  cursor: pointer; 
+  color: var(--muted); 
+  padding: 6px 12px;
+  border-radius: 999px; 
+  font-size: 0.9rem;
+}
+.nav button.active{ 
+  background: var(--surface-2); 
+  color: var(--text); 
+}
+.icon-btn{
+  background: var(--surface); 
+  border: 1px solid var(--border); 
+  border-radius: 999px;
+  width: 38px; 
+  height: 38px; 
+  cursor: pointer; 
+  font-size: 1rem;
+}
+
