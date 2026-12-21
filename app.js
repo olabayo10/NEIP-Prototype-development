@@ -134,3 +134,195 @@ function parseCsv(text, spec) {
   });
   return { rows, errors };
 }
+function Tabs({ items, value, onChange, label }) {
+  return (
+    <div className="tabs" role="tablist" aria-label={label}>
+      {items.map((it) => (
+        <button
+          key={it.value}
+          role="tab"
+          aria-selected={value === it.value}
+          className={`tab ${value === it.value ? "active" : ""}`}
+          onClick={() => onChange(it.value)}
+        >
+          {it.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Metric({ name, value, sub }) {
+  return (
+    <div className="card metric">
+      <p className="metric-name">{name}</p>
+      <p className="metric-value">{value}</p>
+      <p className="metric-sub">{sub}</p>
+    </div>
+  );
+}
+
+function StatusDot({ status }) {
+  return <span className="dot" style={{ background: STATUS_COLORS[status] || "#999" }}/>;
+}
+
+function Notice({ synthetic }) {
+  if (!synthetic) return null;
+  return (
+    <div className="notice" role="note">
+      <strong>Demo data — not official statistics.</strong> Every indicator and project record is synthetic and
+      for software testing only. Do not use it for policy, public claims or research.
+    </div>
+  );
+}
+
+function EnergyMap({ states, projects, showProjects, indicator, selected, onSelect, theme }) {
+  const el = useRef(null);
+  const map = useRef(null);
+  const tiles = useRef(null);
+  const layer = useRef(null);
+  const projLayer = useRef(null);
+  const markers = useRef({});
+  const ind = INDICATORS.find((i) => i.key === indicator);
+  const max = indMax(ind, states);
+
+  useEffect(() => {
+    map.current = L.map(el.current, { minZoom: 5, scrollWheelZoom: false });
+    map.current.fitBounds(NIGERIA_BOUNDS); // whole country, whatever the screen size
+    layer.current = L.layerGroup().addTo(map.current);
+    projLayer.current = L.layerGroup().addTo(map.current);
+    return () => map.current.remove();
+  }, []);
+
+  useEffect(() => {
+    if (tiles.current) tiles.current.remove();
+    tiles.current = L.tileLayer(TILES[theme], {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    }).addTo(map.current);
+  }, [theme]);
+
+  useEffect(() => {
+    layer.current.clearLayers();
+    markers.current = {};
+    states.forEach((s) => {
+      markers.current[s.state_code] = L.circleMarker([s.latitude, s.longitude], { radius: 8 })
+        .bindPopup(
+          `<strong>${esc(s.state)}</strong><br>${ind.label}: ${fmt(s[indicator], ind.unit)}<br>Year: ${esc(s.reporting_year)}` +
+          `<br><em>${esc(s.data_status)}</em>`
+        )
+        .on("click", () => onSelect(s.state_code))
+        .addTo(layer.current);
+    });
+  }, [states, indicator]);
+
+  useEffect(() => {
+    const outline = theme === "dark" ? "#ffffff" : "#1f1e24";
+    states.forEach((s) => {
+      const m = markers.current[s.state_code];
+      if (!m) return;
+      const on = s.state_code === selected;
+      const c = colorFor(s[indicator], max, ind.invert);
+      m.setStyle({
+        radius: on ? 11 : 8,
+        color: on ? outline : c,
+        weight: on ? 3 : 1.5,
+        fillColor: c,
+        fillOpacity: 0.85,
+      });
+      if (on) m.bringToFront();
+    });
+  }, [states, indicator, selected, theme]);
+
+  useEffect(() => {
+    projLayer.current.clearLayers();
+    if (!showProjects) return;
+    projects.forEach((p) => {
+      L.circleMarker([p.latitude, p.longitude], {
+        radius: 5, weight: 1.5, color: theme === "dark" ? "#1f1e24" : "#ffffff",
+        fillColor: STATUS_COLORS[p.status] || "#999", fillOpacity: 1,
+      })
+        .bindPopup(
+          `<strong>${esc(p.project_name)}</strong><br>${esc(p.project_type)} · ${esc(p.status)}<br>` +
+          `${esc(p.state)} · ${num(p.capacity_kw)} kW · ${num(p.beneficiaries_estimate)} beneficiaries<br>` +
+          `Commissioning: ${esc(p.commissioning_year)}<br><em>${esc(p.data_status)}</em>`
+        )
+        .addTo(projLayer.current);
+    });
+  }, [projects, showProjects, theme]);
+
+  return (
+    <div className="map-wrap">
+      <div ref={el} className="map" />
+      <div className="legend">
+        <span>Low</span>
+        <span className="legend-bar" style={ind.invert ? { transform: "scaleX(-1)"} : undefined}/>
+        <span>High</span>
+        {showProjects && (
+          <span className="legend-status">
+            {PROJECT_STATUSES.map((st) => <span key={st}><StatusDot status={st}/>{st}</span>)}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function RankedBars({ states, indicator, selected, onSelect }) {
+  const ind = INDICATORS.find((i) => i.key === indicator);
+  const max = indMax(ind, states);
+  const sorted = [...states].sort((a, b) => b[indicator] - a[indicator]);
+  const mean = avg(states.map((s) => s[indicator]));
+  return (
+    <div>
+      <div className="bars bars-scroll">
+        {sorted.map((s) => (
+          <button key={s.state_code} className={`bar-row ${selected === s.state_code ? "active" : ""}`} onClick={() => onSelect(s.state_code)}>
+            <span className="bar-name">{s.state}</span>
+            <span className="bar-track">
+              <span className="bar-fill" style={{ width: `${(s[indicator] / max) * 100}%`, background: colorFor(s[indicator], max, ind.invert) }} />
+              <span className="bar-avg" style={{ left: `${(mean / max) * 100}%` }} />
+            </span>
+            <span className="bar-val">{fmt(s[indicator], ind.unit === "NGN/kWh" ? "" : ind.unit)}</span>
+          </button>
+        ))}
+      </div>
+      <p className="note">Vertical tick = average of tracked states ({fmt(mean, ind.unit)}).</p>
+    </div>
+  );
+}
+
+function CompareChart({ states }) {
+  const [a, setA] = useState(states[0]?.state_code);
+  const [b, setB] = useState(states[1]?.state_code);
+  const A = states.find((s) => s.state_code === a) || states[0];
+  const B = states.find((s) => s.state_code === b) || states[1];
+  if (!A || !B) return <p className="note">Add at least two states to compare.</p>;
+  const pick = (label, val, set) => (
+    <label>
+      <span className="label">{label}</span>
+      <select value={val} onChange={(e) => set(e.target.value)}>
+        {states.map((s) => <option key={s.state_code} value={s.state_code}>{s.state}</option>)}
+      </select>
+    </label>
+  );
+  return (
+    <div>
+      <div className="compare-pick">{pick("State A", A.state_code, setA)}{pick("State B", B.state_code, setB)}</div>
+      {INDICATORS.map((ind) => {
+        const max = indMax(ind, states);
+        return (
+          <div key={ind.key} className="cmp-row">
+            <p className="cmp-title">{ind.label}</p>
+            {[[A, "a"], [B, "b"]].map(([s, cls]) => (
+              <div key={cls} className="cmp-line">
+                <span className="cmp-name">{s.state}</span>
+                <span className="bar-track"><span className={`bar-fill cmp-${cls}`} style={{ width: `${(s[ind.key] / max) * 100}%` }} /></span>
+                <span className="bar-val">{fmt(s[ind.key], ind.unit === "NGN/kWh" ? "" : ind.unit)}</span>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
