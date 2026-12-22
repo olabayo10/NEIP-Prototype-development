@@ -589,4 +589,76 @@ function Admin({ states, projects, setStates, setProjects, reload}) {
     </>
   );
 }
+function App() {
+  const [view, setView] = useState("dashboard");
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem("nei-theme") || "dark"; } catch (e) { return "dark"; }
+  });
+  const [states, setStates] = useState([]);
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
+  const reload = async (silent = false) => {
+    if (!silent) setLoading(true);
+    setError("");
+    try {
+      const [s, p] = await Promise.all([
+        fetchList("states", STATE_SPEC, MOCK_STATES),
+        fetchList("projects", PROJECT_SPEC, MOCK_PROJECTS),
+      ]);
+      setStates(s);
+      setProjects(p);
+    } catch (e) { setError(e.message || "Could not load data"); }
+    finally { setLoading(false); }
+  };
+
+  useEffect(() => { reload(); }, []);
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem("nei-theme", theme); } catch (e) {}
+  }, [theme]);
+
+  return (
+    <div className="app">
+      <header className="header">
+        <div className="container header-inner">
+          <div>
+            <p className="label">Energy access{DEMO_MODE ? " · demo data" : ""}</p>
+            <h1 className="title">Nigeria Energy Intelligence</h1>
+          </div>
+          <div className="header-actions">
+            <nav className="nav" aria-label="Main">
+              <button className={view === "dashboard" ? "active" : ""} onClick={() => setView("dashboard")}>Dashboard</button>
+              <button className={view === "admin" ? "active" : ""} onClick={() => setView("admin")}>Admin</button>
+            </nav>
+            <button className="icon-btn" aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+              {theme === "dark" ? "☀️" : "🌙"}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="container">
+        {view === "admin" ? (
+          <Admin states={states} projects={projects} setStates={setStates} setProjects={setProjects} reload={reload}/>
+        ) : loading ? (
+          <p className="note">Loading data…</p>
+        ) : error ? (
+          <div className="card">
+            <p>Could not load data: {error}</p>
+            <button className="btn" onClick={() => reload()}>Try again</button>
+          </div>
+        ) : (
+          <Dashboard states={states} projects={projects} theme={theme}/>
+        )}
+      </main>
+
+      <footer className="footer">
+        Nigeria Energy Intelligence{isSynthetic(states) ? " · Demo data — not official statistics" : ""} · Map © OpenStreetMap contributors
+      </footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
