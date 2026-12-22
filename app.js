@@ -290,7 +290,6 @@ function RankedBars({ states, indicator, selected, onSelect }) {
     </div>
   );
 }
-
 function CompareChart({ states }) {
   const [a, setA] = useState(states[0]?.state_code);
   const [b, setB] = useState(states[1]?.state_code);
@@ -316,7 +315,7 @@ function CompareChart({ states }) {
             {[[A, "a"], [B, "b"]].map(([s, cls]) => (
               <div key={cls} className="cmp-line">
                 <span className="cmp-name">{s.state}</span>
-                <span className="bar-track"><span className={`bar-fill cmp-${cls}`} style={{ width: `${(s[ind.key] / max) * 100}%` }} /></span>
+                <span className="bar-track"><span className={`bar-fill cmp-${cls}`} style={{ width: `${(s[ind.key] / max) * 100}%`}}/></span>
                 <span className="bar-val">{fmt(s[ind.key], ind.unit === "NGN/kWh" ? "" : ind.unit)}</span>
               </div>
             ))}
@@ -326,3 +325,268 @@ function CompareChart({ states }) {
     </div>
   );
 }
+function Projects({ projects, selectedState, showProjects, setShowProjects, rows, setRows}) {
+  const { scope, type, status } = rows;
+  const set = (k) => (e) => setRows({ ...rows, [k]: e.target.value });
+  const filtered = projects.filter(
+    (p) =>
+      (scope === "all" || p.state === selectedState.state) &&
+      (type === "all" || p.project_type === type) &&
+      (status === "all" || p.status === status)
+  );
+  return { filtered, controls: (
+    <>
+      <div className="filters">
+        <label>
+          <span className="label">Show on</span>
+          <select value={scope} onChange={set("scope")}>
+            <option value="all">All states</option>
+            <option value="selected">{selectedState.state} only</option>
+          </select>
+        </label>
+        <label>
+          <span className="label">Type</span>
+          <select value={type} onChange={set("type")}>
+            <option value="all">All types</option>
+            {PROJECT_TYPES.map((t) => <option key={t}>{t}</option>)}
+          </select>
+        </label>
+        <label>
+          <span className="label">Status</span>
+          <select value={status} onChange={set("status")}>
+            <option value="all">All statuses</option>
+            {PROJECT_STATUSES.map((t) => <option key={t}>{t}</option>)}
+          </select>
+        </label>
+      </div>
+      <label className="check">
+        <input type="checkbox" checked={showProjects} onChange={(e) => setShowProjects(e.target.checked)}/>
+        Plot these {filtered.length} projects on the map
+      </label>
+    </>
+  ) };
+}
+
+function Dashboard({ states, projects, theme }) {
+  const [indicator, setIndicator] = useState(PRIMARY);
+  const [selected, setSelected] = useState(null);
+  const [showProjects, setShowProjects] = useState(true);
+  const [filters, setFilters] = useState({ scope: "all", type: "all", status: "all" });
+  if (!states.length) return <p className="note">No data yet. Upload a dataset in Admin.</p>;
+
+  const ind = INDICATORS.find((i) => i.key === indicator);
+  const sorted = [...states].sort((a, b) => b[indicator] - a[indicator]);
+  const best = sorted[0];
+  const worst = sorted[sorted.length - 1];
+  const defaultState = states.reduce((m, s) => (s[PRIMARY] > m[PRIMARY] ? s : m), states[0]);
+  const current = states.find((s) => s.state_code === selected) || defaultState;
+  const missing = missingUnits(states);
+  const synthetic = isSynthetic(states) || isSynthetic(projects);
+  const { filtered, controls } = Projects({ projects, selectedState: current, showProjects, setShowProjects, rows: filters, setRows: setFilters });
+  const inState = projects.filter((p) => p.state === current.state).length;
+
+  return (
+    <>
+      <Notice synthetic={synthetic} />
+      <Tabs label="Indicator" value={indicator} onChange={setIndicator} items={INDICATORS.map((i) => ({ value: i.key, label: i.label }))} />
+
+      <section>
+        <h2 className="label">At a glance · {ind.label}</h2>
+        <div className="grid-4">
+          <Metric name="Average" value={fmt(avg(states.map((s) => s[indicator])), ind.unit)} sub={`${states.length} of ${TOTAL_UNITS} states + FCT tracked`} />
+          <Metric name="Highest" value={fmt(best[indicator], ind.unit)} sub={best.state} />
+          <Metric name="Lowest" value={fmt(worst[indicator], ind.unit)} sub={worst.state} />
+          <Metric name="Gap" value={fmt(best[indicator] - worst[indicator], ind.unit === "%" ? "pp" : ind.unit)} sub="highest minus lowest" />
+        </div>
+        {missing.length > 0 && <p className="note">Not in the dataset yet: {missing.join(", ")}.</p>}
+      </section>
+
+      <section>
+        <h2 className="label">Map · tap a state</h2>
+        <div className="card flush">
+          <EnergyMap
+            states={states} projects={filtered} showProjects={showProjects}
+            indicator={indicator} selected={current.state_code} onSelect={setSelected} theme={theme}
+          />
+        </div>
+      </section>
+
+      <section>
+        <h2 className="label">{current.state} · all indicators</h2>
+        <div className="grid-auto">
+          {INDICATORS.map((i) => <Metric key={i.key} name={i.label} value={fmt(current[i.key], i.unit)} sub={`Year ${current.reporting_year}`}/>)}
+          <Metric name="Project records" value={inState} sub="in this state"/>
+        </div>
+        <p className="note">Data status: {current.data_status}</p>
+      </section>
+
+      <section>
+        <h2 className="label">Ranking · {ind.label}</h2>
+        <div className="card"><RankedBars states={states} indicator={indicator} selected={current.state_code} onSelect={setSelected}/></div>
+      </section>
+
+      <section>
+        <h2 className="label">Compare two states</h2>
+        <div className="card"><CompareChart states={states}/></div>
+      </section>
+
+      <section>
+        <h2 className="label">Project records</h2>
+        <div className="card">
+          {controls}
+          <div className="grid-auto tight">
+            <Metric name="Projects" value={filtered.length} sub={`of ${projects.length} records`}/>
+            <Metric name="Capacity" value={`${num(sum(filtered.map((p) => p.capacity_kw)))} kW`} sub="total, filtered"/>
+            <Metric name="Beneficiaries" value={num(sum(filtered.map((p) => p.beneficiaries_estimate)))} sub="estimate, filtered"/>
+          </div>
+          {filtered.length === 0 ? (
+            <p className="note">No projects match these filters.</p>
+          ) : (
+            <div className="table-scroll tall">
+              <table>
+                <thead><tr><th>ID</th><th>Project</th><th>State</th><th>Type</th><th>Status</th><th>kW</th><th>Beneficiaries</th><th>Year</th></tr></thead>
+                <tbody>
+                  {filtered.map((p) => (
+                    <tr key={p.project_id}>
+                      <td>{p.project_id}</td><td>{p.project_name}</td><td>{p.state}</td><td>{p.project_type}</td>
+                      <td><StatusDot status={p.status} />{p.status}</td>
+                      <td>{num(p.capacity_kw)}</td><td>{num(p.beneficiaries_estimate)}</td><td>{p.commissioning_year}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Admin({ states, projects, setStates, setProjects, reload}) {
+  const [kind, setKind] = useState("states");
+  const [file, setFile] = useState(null);
+  const [rows, setRows] = useState([]);
+  const [errors, setErrors] = useState([]);
+  const [token, setToken] = useState("");
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [inputKey, setInputKey] = useState(0);
+  const ds = DATASETS[kind];
+  const cols = ds.spec.map((c) => c.key);
+
+  function reset() { 
+    setFile(null); 
+    setRows([]); 
+    setErrors([]); 
+    setInputKey((k) => k + 1);
+  }
+  function changeKind(k) { 
+    setKind(k); 
+    setStatus(""); 
+    reset(); 
+  }
+
+  async function onPick(e) {
+    const f = e.target.files && e.target.files[0];
+    setStatus("");
+    if (!f) { setFile(null); setRows([]); setErrors([]); return; }
+    setFile(f);
+    const parsed = parseCsv(await f.text(), ds.spec);
+    setRows(parsed.rows);
+    setErrors(parsed.errors);
+  }
+
+  async function onUpload() {
+    setBusy(true);
+    setStatus("");
+    try {
+      await uploadDataset(file, kind, token);
+      if (DEMO_MODE) {
+        const current = kind === "states" ? states : projects;
+        const byKey = new Map(current.map((r) => [r[ds.mergeKey], r]));
+        rows.forEach((r) => byKey.set(r[ds.mergeKey], r));
+        (kind === "states" ? setStates : setProjects)([...byKey.values()]);
+        setStatus(`Demo mode: ${rows.length} rows merged for this session only. Open the Dashboard to see them.`);
+      } else {
+        await reload(true);
+        setStatus(`Uploaded ${rows.length} rows. The dashboard now reads the new data.`);
+      }
+      reset();
+    } catch (e) {
+      setStatus(`Upload failed: ${e.message}`);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const canUpload = file && rows.length > 0 && errors.length === 0 && !busy;
+  const missing = missingUnits(states);
+
+  return (
+    <>
+      <Notice synthetic={isSynthetic(states) || isSynthetic(projects)}/>
+      <section>
+        <h2 className="label">Administration · upload dataset</h2>
+        <div className="card">
+          <Tabs label="Dataset type" value={kind} onChange={changeKind} items={Object.entries(DATASETS).map(([value, d]) => ({ value, label: d.label }))}/>
+
+          {DEMO_MODE ? (
+            <p className="note">Demo mode: no backend is connected, so uploads last only until you refresh. Set <code>API_URL</code> in <code>data.js</code> to publish to the database.</p>
+          ) : (
+            <label className="field">
+              <span className="label">Admin token</span>
+              <input type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder="Paste admin token" autoComplete="off"/>
+            </label>
+          )}
+
+          <label className="field">
+            <span className="label">CSV file · {ds.label}</span>
+            <input key={inputKey} type="file" accept=".csv,text/csv" onChange={onPick}/>
+          </label>
+
+          {errors.length > 0 && (
+            <ul className="errors">
+              {errors.slice(0, 6).map((er, i) => <li key={i}>{er}</li>)}
+              {errors.length > 6 && <li>…and {errors.length - 6} more</li>}
+            </ul>
+          )}
+
+          {rows.length > 0 && (
+            <div className="table-scroll">
+              <table>
+                <thead><tr>{cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+                <tbody>
+                  {rows.slice(0, 5).map((r, i) => <tr key={i}>{cols.map((c) => <td key={c}>{r[c]}</td>)}</tr>)}
+                </tbody>
+              </table>
+              <p className="note">Preview of the first {Math.min(5, rows.length)} of {rows.length} rows.</p>
+            </div>
+          )}
+
+          <div className="actions">
+            <button className="btn primary" disabled={!canUpload} onClick={onUpload}>{busy ? "Uploading…" : "Upload & publish"}</button>
+            <a className="btn" href={ds.sample} download>Download sample CSV</a>
+          </div>
+          {status && <p className="status" role="status">{status}</p>}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="label">Required columns · {ds.label}</h2>
+        <div className="card">
+          <p className="note">{cols.join(", ")}.</p>
+          <p className="note">
+            Checks: percentages 0 to 100, counts are whole numbers ≥ 0, lat/lng inside Nigeria, no duplicate {ds.mergeKey}, every
+            state name is one of the 36 states or FCT, and <code>data_status</code> must be filled in so provenance is never lost.
+            Rows are matched on <code>{ds.mergeKey}</code>.
+          </p>
+          <p className="note">
+            Coverage: {states.length} of {TOTAL_UNITS} states + FCT{missing.length ? `. Missing: ${missing.join(", ")}` : ""} · {projects.length} project records.
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}
+
