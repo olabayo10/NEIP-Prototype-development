@@ -1,0 +1,38 @@
+state,state_code,latitude,longitude,population_millions_synthetic,electricity_access_pct_synthetic,grid_supply_reliability_pct_synthetic,clean_cooking_access_pct_synthetic,mini_grid_sites_synthetic,solar_public_facility_projects_synthetic,illustrative_average_tariff_ngn_kwh,reporting_year,data_status
+Abia,NG-01,5.4309,7.5247,2.9,41,25,21,3,5,59,2025,SYNTHETIC — for software testing only
+Adamawa,NG-02,9.3265,12.3984,5.2,58,36,40,10,18,68,2025,SYNTHETIC — for software testing only
+Akwa Ibom,NG-03,5.0513,7.9335,7.5,75,47,59,17,31,77,2025,SYNTHETIC — for software testing only
+Anambra,NG-04,6.2209,7.0679,9.8,34,58,78,24,44,86,2025,SYNTHETIC — for software testing only
+Bauchi,NG-05,10.3158,9.8442,2.6,51,69,25,31,57,95,2025,SYNTHETIC — for software testing only
+Bayelsa,NG-06,4.8678,5.8987,4.9,68,80,44,38,70,104,2025,SYNTHETIC — for software testing only
+Benue,NG-07,7.3369,8.7404,7.2,85,25,63,45,83,113,2025,SYNTHETIC — for software testing only
+Borno,NG-08,11.8333,13.15,9.5,44,36,82,6,96,57,2025,SYNTHETIC — for software testing only
+Cross River,NG-09,5.9631,8.33,2.3,61,47,29,13,109,66,2025,SYNTHETIC — for software testing only
+Delta,NG-10,5.5325,5.8987,4.6,78,58,48,20,2,75,2025,SYNTHETIC — for software testing only
+Ebonyi,NG-11,6.2649,8.0137,6.9,37,69,67,27,15,84,2025,SYNTHETIC — for software testing only
+Edo,NG-12,6.5244,5.8987,9.2,54,80,14,34,28,93,2025,SYNTHETIC — for software testing only
+Ekiti,NG-13,7.7188,5.31,2,71,25,33,41,41,102,2025,SYNTHETIC — for software testing only
+Enugu,NG-14,6.4584,7.5464,4.3,30,36,52,2,54,111,2025,SYNTHETIC — for software testing only
+Gombe,NG-15,10.2897,11.1673,6.6,47,47,71,9,67,55,2025,SYNTHETIC — for software testing only
+Imo,NG-16,5.572,7.0588,8.9,64,58,18,16,80,64,2025,SYNTHETIC — for software testing only
+Jigawa,NG-17,12.228,9.5616,1.7,81,69,37,23,93,73,2025,SYNTHETIC — for software testing only
+Kaduna,NG-18,10.5105,7.4165,4,40,80,56,30,106,82,2025,SYNTHETIC — for software testing only
+Kano,NG-19,12.0022,8.5919,6.3,57,25,75,37,119,91,2025,SYNTHETIC — for software testing only
+Katsina,NG-20,12.9908,7.6018,8.6,74,36,22,44,12,100,2025,SYNTHETIC — for software testing only
+Kebbi,NG-21,12.4539,4.1975,1.4,33,47,41,5,25,109,2025,SYNTHETIC — for software testing only
+Kogi,NG-22,7.8,6.7333,3.7,50,58,60,12,38,118,2025,SYNTHETIC — for software testing only
+Kwara,NG-23,8.9669,4.3874,6,67,69,79,19,51,62,2025,SYNTHETIC — for software testing only
+Lagos,NG-24,6.5244,3.3792,8.3,84,80,26,26,64,71,2025,SYNTHETIC — for software testing only
+Nasarawa,NG-25,8.5378,8.3,10.6,43,25,45,33,77,80,2025,SYNTHETIC — for software testing only
+Niger,NG-26,9.9309,5.5983,3.4,60,36,64,40,90,89,2025,SYNTHETIC — for software testing only
+Ogun,NG-27,7.1475,3.3619,5.7,77,47,83,1,103,98,2025,SYNTHETIC — for software testing only
+Ondo,NG-28,7.2508,5.2103,8,36,58,30,8,116,107,2025,SYNTHETIC — for software testing only
+Osun,NG-29,7.5629,4.52,10.3,53,69,49,15,9,116,2025,SYNTHETIC — for software testing only
+Oyo,NG-30,7.3775,3.947,3.1,70,80,68,22,22,60,2025,SYNTHETIC — for software testing only
+Plateau,NG-31,9.2182,9.5179,5.4,29,25,15,29,35,69,2025,SYNTHETIC — for software testing only
+Rivers,NG-32,4.8156,7.0498,7.7,46,36,34,36,48,78,2025,SYNTHETIC — for software testing only
+Sokoto,NG-33,13.0059,5.2476,10,63,47,53,43,61,87,2025,SYNTHETIC — for software testing only
+Taraba,NG-34,8.8932,11.3596,2.8,80,58,72,4,74,96,2025,SYNTHETIC — for software testing only
+Yobe,NG-35,12.2939,11.966,5.1,39,69,19,11,87,105,2025,SYNTHETIC — for software testing only
+Zamfara,NG-36,12.1704,6.6641,7.4,56,80,38,18,100,114,2025,SYNTHETIC — for software testing only
+FCT,NG-37,9.0765,7.3986,9.7,73,25,57,25,113,58,2025,SYNTHETIC — for software testing only
