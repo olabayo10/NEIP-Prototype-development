@@ -1,4 +1,4 @@
-const CONFIG = { API_URL: "http://localhost:5000/api" };
+const CONFIG = { API_URL: "https://neip-prototype-development.onrender.com/api" };
 
 const NIGERIA_BOUNDS = [[4.2, 2.6], [13.9, 14.7]];
 
