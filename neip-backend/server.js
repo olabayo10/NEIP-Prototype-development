@@ -6,6 +6,29 @@ const XLSX = require("xlsx");
 require("dotenv").config();
 
 const app = express();
+// Admin authentication middleware
+function requireAdminToken(req, res, next) {
+    const expectedToken = process.env.ADMIN_TOKEN;
+    const authHeader = req.headers.authorization;
+
+    const providedToken = authHeader?.startsWith("Bearer ")
+        ? authHeader.slice(7)
+        : "";
+
+    if (!expectedToken) {
+        return res.status(500).json({
+            error: "Admin token is not configured."
+        });
+    }
+
+    if (!providedToken || providedToken !== expectedToken) {
+        return res.status(401).json({
+            error: "Unauthorized. Invalid admin token."
+        });
+    }
+
+    next();
+}
 const PORT = 5000;
 
 // Middleware
@@ -15,19 +38,27 @@ app.use(express.json());
 // File upload configuration
 const storage = multer.memoryStorage();
 
+
 const upload = multer({
     storage: storage,
     limits: {
         fileSize: 10 * 1024 * 1024
     },
     fileFilter: (req, file, cb) => {
-        if (file.originalname.toLowerCase().endsWith(".xlsx")) {
+        const allowedExtensions = [".xlsx", ".csv"];
+
+        const extension = file.originalname
+            .toLowerCase()
+            .substring(file.originalname.lastIndexOf("."));
+
+        if (allowedExtensions.includes(extension)) {
             cb(null, true);
         } else {
-            cb(new Error("Only Excel .xlsx files are allowed."));
+            cb(new Error("Only Excel (.xlsx) and CSV (.csv) files are allowed."));
         }
     }
 });
+
 
 // Test route
 app.get("/", (req, res) => {
@@ -56,6 +87,7 @@ app.get("/api/db-test", async (req, res) => {
 
 // Get all states and their energy indicators
 app.get("/api/states", async (req, res) => {
+    console.log("GET /api/states route was called");
     try {
         const result = await pool.query(`
             SELECT
@@ -71,12 +103,15 @@ app.get("/api/states", async (req, res) => {
                 energy_indicators.clean_cooking_access_pct,
                 energy_indicators.mini_grid_sites,
                 energy_indicators.solar_public_facility_projects,
-                energy_indicators.average_tariff_ngn_kwh
+                energy_indicators.average_tariff_ngn_kwh,
+                energy_indicators.data_status
             FROM states
             LEFT JOIN energy_indicators
             ON states.id = energy_indicators.state_id
             ORDER BY states.state_name ASC
         `);
+
+        console.log("First state from database:", result.rows[0]);
 
         res.json(result.rows);
 
@@ -105,7 +140,8 @@ app.get("/api/projects", async (req, res) => {
                 energy_projects.beneficiaries_estimate,
                 energy_projects.latitude,
                 energy_projects.longitude,
-                energy_projects.commissioning_year
+                energy_projects.commissioning_year,
+                energy_projects.data_status
             FROM energy_projects
             LEFT JOIN states
             ON energy_projects.state_id = states.id
@@ -144,7 +180,8 @@ app.get("/api/states/:id", async (req, res) => {
                 energy_indicators.clean_cooking_access_pct,
                 energy_indicators.mini_grid_sites,
                 energy_indicators.solar_public_facility_projects,
-                energy_indicators.average_tariff_ngn_kwh
+                energy_indicators.average_tariff_ngn_kwh,
+                energy_indicators.data_status
             FROM states
             LEFT JOIN energy_indicators
             ON states.id = energy_indicators.state_id
@@ -171,62 +208,96 @@ app.get("/api/states/:id", async (req, res) => {
 
 // Admin: Upload Excel dataset
 // Admin: Upload Excel dataset to PostgreSQL
-app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
-    const client = await pool.connect();
+
+app.post("/api/admin/upload", requireAdminToken, upload.single("file"), async (req, res) => {
+    let client;
 
     try {
         if (!req.file) {
             return res.status(400).json({
-                message: "Please upload an Excel file."
+                message: "Please upload an Excel or CSV file."
             });
         }
+
+        client = await pool.connect();
+
+        const filename = req.file.originalname.toLowerCase();
+        const isCSV = filename.endsWith(".csv");
+
+        let stateRows = [];
+        let projectRows = [];
 
         const workbook = XLSX.read(req.file.buffer, {
             type: "buffer"
         });
 
-        const stateSheet = workbook.Sheets["State_Indicators"];
-        const projectSheet = workbook.Sheets["Demo_Project_Records"];
+        if (isCSV) {
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(sheet, {
+                defval: null
+            });
 
-        if (!stateSheet || !projectSheet) {
-            return res.status(400).json({
-                message: "Required Excel sheets are missing."
+            const dataset = req.body.dataset;
+
+            if (dataset === "states") {
+                stateRows = rows;
+            } else if (dataset === "projects") {
+                projectRows = rows;
+            } else {
+                return res.status(400).json({
+                    message: "Specify dataset as states or projects."
+                });
+            }
+        } else {
+            const stateSheet = workbook.Sheets["State_Indicators"];
+            const projectSheet = workbook.Sheets["Demo_Project_Records"];
+
+            if (!stateSheet || !projectSheet) {
+                return res.status(400).json({
+                    message: "Required Excel sheets are missing."
+                });
+            }
+
+            stateRows = XLSX.utils.sheet_to_json(stateSheet, {
+                defval: null
+            });
+
+            projectRows = XLSX.utils.sheet_to_json(projectSheet, {
+                defval: null
             });
         }
 
-        const stateRows = XLSX.utils.sheet_to_json(stateSheet, {
-            defval: null
-        });
-
-        const projectRows = XLSX.utils.sheet_to_json(projectSheet, {
-            defval: null
-        });
-
-        if (stateRows.length === 0 || projectRows.length === 0) {
+        if (stateRows.length === 0 && projectRows.length === 0) {
             return res.status(400).json({
-                message: "The Excel sheets contain no records."
+                message: "The uploaded file contains no records."
             });
         }
 
         await client.query("BEGIN");
-
-        // Insert or update states
+        
+        // Import states and indicators
         for (const row of stateRows) {
+            const stateName = row.state_name || row.state;
+            const population = row.population_millions ?? row.population_millions_synthetic;
+            const electricityAccess = row.electricity_access_pct ?? row.electricity_access_pct_synthetic;
+            const gridReliability = row.grid_supply_reliability_pct ?? row.grid_supply_reliability_pct_synthetic;
+            const cleanCooking = row.clean_cooking_access_pct ?? row.clean_cooking_access_pct_synthetic;
+            const miniGridSites = row.mini_grid_sites ?? row.mini_grid_sites_synthetic;
+            const solarProjects = row.solar_public_facility_projects ?? row.solar_public_facility_projects_synthetic;
+            const averageTariff = row.average_tariff_ngn_kwh ?? row.illustrative_average_tariff_ngn_kwh;
+
             await client.query(`
                 INSERT INTO states (
-                    state_name,
-                    state_code,
-                    latitude,
-                    longitude,
-                    location
+                    state_name, state_code, latitude, longitude, location
                 )
                 VALUES (
                     $1, $2, $3, $4,
                     ST_SetSRID(
                         ST_MakePoint(
-                            $4::numeric::double precision,
-                            $3::numeric::double precision
-                        ), 4326
+                            ($4::numeric)::double precision,
+                            ($3::numeric)::double precision
+                        ),
+                        4326
                     )
                 )
                 ON CONFLICT (state_name)
@@ -236,7 +307,7 @@ app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
                     longitude = EXCLUDED.longitude,
                     location = EXCLUDED.location
             `, [
-                row.state,
+                stateName,
                 row.state_code,
                 row.latitude,
                 row.longitude
@@ -244,29 +315,20 @@ app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
 
             const stateResult = await client.query(
                 "SELECT id FROM states WHERE state_name = $1",
-                [row.state]
+                [stateName]
             );
 
             const stateId = stateResult.rows[0].id;
 
-            // Insert or update energy indicators
             await client.query(`
                 INSERT INTO energy_indicators (
-                    state_id,
-                    reporting_year,
-                    population_millions,
-                    electricity_access_pct,
-                    grid_supply_reliability_pct,
-                    clean_cooking_access_pct,
-                    mini_grid_sites,
+                    state_id, reporting_year, population_millions,
+                    electricity_access_pct, grid_supply_reliability_pct,
+                    clean_cooking_access_pct, mini_grid_sites,
                     solar_public_facility_projects,
-                    average_tariff_ngn_kwh,
-                    data_status
+                    average_tariff_ngn_kwh, data_status
                 )
-                VALUES (
-                    $1, $2, $3, $4, $5,
-                    $6, $7, $8, $9, $10
-                )
+                VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
                 ON CONFLICT (state_id, reporting_year)
                 DO UPDATE SET
                     population_millions = EXCLUDED.population_millions,
@@ -280,55 +342,49 @@ app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
             `, [
                 stateId,
                 row.reporting_year,
-                row.population_millions_synthetic,
-                row.electricity_access_pct_synthetic,
-                row.grid_supply_reliability_pct_synthetic,
-                row.clean_cooking_access_pct_synthetic,
-                row.mini_grid_sites_synthetic,
-                row.solar_public_facility_projects_synthetic,
-                row.illustrative_average_tariff_ngn_kwh,
+                population,
+                electricityAccess,
+                gridReliability,
+                cleanCooking,
+                miniGridSites,
+                solarProjects,
+                averageTariff,
                 row.data_status
             ]);
         }
 
-        // Insert or update energy projects
+
+        // Import projects
         for (const row of projectRows) {
+            const stateName = row.state_name || row.state;
             const stateResult = await client.query(
                 "SELECT id FROM states WHERE state_name = $1",
-                [row.state]
+                [stateName]
             );
 
             if (stateResult.rows.length === 0) {
-                throw new Error(`State not found: ${row.state}`);
+                throw new Error(`State not found: ${stateName}`);
             }
 
             const stateId = stateResult.rows[0].id;
 
             await client.query(`
                 INSERT INTO energy_projects (
-                    project_id,
-                    project_name,
-                    state_id,
-                    project_type,
-                    status,
-                    capacity_kw,
-                    beneficiaries_estimate,
-                    latitude,
-                    longitude,
-                    location,
-                    commissioning_year,
-                    data_status
+                    project_id, project_name, state_id, project_type,
+                    status, capacity_kw, beneficiaries_estimate,
+                    latitude, longitude, location,
+                    commissioning_year, data_status
                 )
                 VALUES (
-                    $1, $2, $3, $4, $5, $6,
-                    $7, $8, $9,
+                    $1,$2,$3,$4,$5,$6,$7,$8,$9,
                     ST_SetSRID(
                         ST_MakePoint(
-                            $9::numeric::double precision,
-                            $8::numeric::double precision
-                        ), 4326
+                            ($9::numeric)::double precision,
+                            ($8::numeric)::double precision
+                        ),
+                        4326
                     ),
-                    $10, $11
+                    $10,$11
                 )
                 ON CONFLICT (project_id)
                 DO UPDATE SET
@@ -358,21 +414,18 @@ app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
             ]);
         }
 
-        const totalRecords = stateRows.length * 2 + projectRows.length;
+        const totalRecords = stateRows.length + stateRows.length + projectRows.length;
 
         await client.query(`
             INSERT INTO dataset_uploads (
-                filename,
-                status,
-                records_imported,
-                message
+                filename, status, records_imported, message
             )
             VALUES ($1, $2, $3, $4)
         `, [
             req.file.originalname,
             "Success",
             totalRecords,
-            "States, indicators and projects imported successfully."
+            "Dataset imported successfully."
         ]);
 
         await client.query("COMMIT");
@@ -386,7 +439,9 @@ app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
         });
 
     } catch (error) {
-        await client.query("ROLLBACK");
+        if (client) {
+            await client.query("ROLLBACK");
+        }
 
         console.error("Dataset upload error:", error);
 
@@ -396,10 +451,35 @@ app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
         });
 
     } finally {
-        client.release();
+        if (client) {
+            client.release();
+        }
     }
 });
 
+// Get dataset upload history
+app.get("/api/admin/uploads", async (req, res) => {
+    try {
+        const result = await pool.query(`
+            SELECT
+                id,
+                filename,
+                uploaded_at,
+                status,
+                records_imported,
+                message
+            FROM dataset_uploads
+            ORDER BY uploaded_at DESC
+        `);
+
+        res.json(result.rows);
+    } catch (error) {
+        console.error("Upload history error:", error);
+        res.status(500).json({
+            error: "Failed to retrieve upload history"
+        });
+    }
+});
 
 // Start server
 app.listen(PORT, () => {

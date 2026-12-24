@@ -1,61 +1,61 @@
-project_id,project_name,state,project_type,status,capacity_kw,beneficiaries_estimate,latitude,longitude,commissioning_year,data_status
-NEIP-DEMO-001,Demonstration Energy Project 001,Ebonyi,Public facility solar,Under construction,62,581,6.2149,7.9387,2019,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-002,Demonstration Energy Project 002,Kaduna,Clean cooking pilot,Planned,99,1012,10.4855,7.3665,2020,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-003,Demonstration Energy Project 003,Nasarawa,Grid extension,Needs verification,136,1443,8.5378,8.275,2021,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-004,Demonstration Energy Project 004,Rivers,Solar mini-grid,Operational,173,1874,4.8406,7.0498,2022,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-005,Demonstration Energy Project 005,Adamawa,Public facility solar,Under construction,210,2305,9.3765,12.4234,2023,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-006,Demonstration Energy Project 006,Cross River,Clean cooking pilot,Planned,247,2736,6.0381,8.38,2024,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-007,Demonstration Energy Project 007,Imo,Grid extension,Needs verification,284,3167,5.497,7.1338,2025,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-008,Demonstration Energy Project 008,Kwara,Solar mini-grid,Operational,321,3598,8.9169,4.4874,2026,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-009,Demonstration Energy Project 009,Oyo,Public facility solar,Under construction,358,4029,7.3525,3.847,2018,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-010,Demonstration Energy Project 010,FCT,Clean cooking pilot,Planned,395,4460,9.0765,7.3236,2019,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-011,Demonstration Energy Project 011,Benue,Grid extension,Needs verification,432,4891,7.3619,8.6904,2020,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-012,Demonstration Energy Project 012,Enugu,Solar mini-grid,Operational,469,5322,6.5084,7.5214,2021,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-013,Demonstration Energy Project 013,Kebbi,Public facility solar,Under construction,506,5753,12.5289,4.1975,2022,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-014,Demonstration Energy Project 014,Ondo,Clean cooking pilot,Planned,543,6184,7.1758,5.2353,2023,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-015,Demonstration Energy Project 015,Yobe,Grid extension,Needs verification,580,6615,12.2439,12.016,2024,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-016,Demonstration Energy Project 016,Bauchi,Solar mini-grid,Operational,617,7046,10.2908,9.9192,2025,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-017,Demonstration Energy Project 017,Edo,Public facility solar,Under construction,654,7477,6.5244,5.9987,2026,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-018,Demonstration Energy Project 018,Kano,Clean cooking pilot,Planned,691,7908,12.0272,8.4919,2018,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-019,Demonstration Energy Project 019,Niger,Grid extension,Needs verification,728,8339,9.9809,5.5233,2019,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-020,Demonstration Energy Project 020,Sokoto,Solar mini-grid,Operational,765,8770,13.0809,5.1976,2020,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-021,Demonstration Energy Project 021,Akwa Ibom,Public facility solar,Under construction,802,9201,4.9763,7.9085,2021,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-022,Demonstration Energy Project 022,Delta,Clean cooking pilot,Planned,839,9632,5.4825,5.8987,2022,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-023,Demonstration Energy Project 023,Jigawa,Grid extension,Needs verification,26,10063,12.203,9.5866,2023,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-024,Demonstration Energy Project 024,Lagos,Solar mini-grid,Operational,63,10494,6.5244,3.4292,2024,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-025,Demonstration Energy Project 025,Plateau,Public facility solar,Under construction,100,10925,9.2432,9.5929,2025,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-026,Demonstration Energy Project 026,Abia,Clean cooking pilot,Planned,137,11356,5.4809,7.6247,2026,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-027,Demonstration Energy Project 027,Borno,Grid extension,Needs verification,174,11787,11.9083,13.05,2018,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-028,Demonstration Energy Project 028,Gombe,Solar mini-grid,Operational,211,218,10.2147,11.0923,2019,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-029,Demonstration Energy Project 029,Kogi,Public facility solar,Under construction,248,649,7.75,6.6833,2020,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-030,Demonstration Energy Project 030,Osun,Clean cooking pilot,Planned,285,1080,7.5379,4.495,2021,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-031,Demonstration Energy Project 031,Zamfara,Grid extension,Needs verification,322,1511,12.1704,6.6641,2022,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-032,Demonstration Energy Project 032,Bayelsa,Solar mini-grid,Operational,359,1942,4.8928,5.9237,2023,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-033,Demonstration Energy Project 033,Ekiti,Public facility solar,Under construction,396,2373,7.7688,5.36,2024,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-034,Demonstration Energy Project 034,Katsina,Clean cooking pilot,Planned,433,2804,13.0658,7.6768,2025,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-035,Demonstration Energy Project 035,Ogun,Grid extension,Needs verification,470,3235,7.0725,3.4619,2026,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-036,Demonstration Energy Project 036,Taraba,Solar mini-grid,Operational,507,3666,8.8432,11.2596,2018,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-037,Demonstration Energy Project 037,Anambra,Public facility solar,Under construction,544,4097,6.1959,6.9929,2019,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-038,Demonstration Energy Project 038,Ebonyi,Clean cooking pilot,Planned,581,4528,6.2649,7.9637,2020,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-039,Demonstration Energy Project 039,Kaduna,Grid extension,Needs verification,618,4959,10.5355,7.3915,2021,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-040,Demonstration Energy Project 040,Nasarawa,Solar mini-grid,Operational,655,5390,8.5878,8.3,2022,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-041,Demonstration Energy Project 041,Rivers,Public facility solar,Under construction,692,5821,4.8906,7.0748,2023,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-042,Demonstration Energy Project 042,Adamawa,Clean cooking pilot,Planned,729,6252,9.2515,12.4484,2024,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-043,Demonstration Energy Project 043,Cross River,Grid extension,Needs verification,766,6683,5.9131,8.405,2025,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-044,Demonstration Energy Project 044,Imo,Solar mini-grid,Operational,803,7114,5.547,7.1588,2026,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-045,Demonstration Energy Project 045,Kwara,Public facility solar,Under construction,840,7545,8.9669,4.2874,2018,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-046,Demonstration Energy Project 046,Oyo,Clean cooking pilot,Planned,27,7976,7.4025,3.872,2019,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-047,Demonstration Energy Project 047,FCT,Grid extension,Needs verification,64,8407,9.1265,7.3486,2020,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-048,Demonstration Energy Project 048,Benue,Solar mini-grid,Operational,101,8838,7.4119,8.7154,2021,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-049,Demonstration Energy Project 049,Enugu,Public facility solar,Under construction,138,9269,6.3834,7.5464,2022,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-050,Demonstration Energy Project 050,Kebbi,Clean cooking pilot,Planned,175,9700,12.4039,4.2225,2023,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-051,Demonstration Energy Project 051,Ondo,Grid extension,Needs verification,212,10131,7.2258,5.2603,2024,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-052,Demonstration Energy Project 052,Yobe,Solar mini-grid,Operational,249,10562,12.2939,12.041,2025,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-053,Demonstration Energy Project 053,Bauchi,Public facility solar,Under construction,286,10993,10.3408,9.9442,2026,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-054,Demonstration Energy Project 054,Edo,Clean cooking pilot,Planned,323,11424,6.5744,5.7987,2018,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-055,Demonstration Energy Project 055,Kano,Grid extension,Needs verification,360,11855,12.0772,8.5169,2019,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-056,Demonstration Energy Project 056,Niger,Solar mini-grid,Operational,397,286,9.8559,5.5483,2020,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-057,Demonstration Energy Project 057,Sokoto,Public facility solar,Under construction,434,717,12.9559,5.2226,2021,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-058,Demonstration Energy Project 058,Akwa Ibom,Clean cooking pilot,Planned,471,1148,5.0263,7.9335,2022,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-059,Demonstration Energy Project 059,Delta,Grid extension,Needs verification,508,1579,5.5325,5.9237,2023,SYNTHETIC — fictional demonstration record
-NEIP-DEMO-060,Demonstration Energy Project 060,Jigawa,Solar mini-grid,Operational,545,2010,12.253,9.6116,2024,SYNTHETIC — fictional demonstration record
+project_id,project_name,state_name,project_type,status,capacity_kw,beneficiaries_estimate,latitude,longitude,commissioning_year,data_status
+NEIP-DEMO-001,Demonstration Energy Project 001,Ebonyi,Public facility solar,Under construction,62,581,6.2149,7.9387,2019,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-002,Demonstration Energy Project 002,Kaduna,Clean cooking pilot,Planned,99,1012,10.4855,7.3665,2020,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-003,Demonstration Energy Project 003,Nasarawa,Grid extension,Needs verification,136,1443,8.5378,8.275,2021,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-004,Demonstration Energy Project 004,Rivers,Solar mini-grid,Operational,173,1874,4.8406,7.0498,2022,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-005,Demonstration Energy Project 005,Adamawa,Public facility solar,Under construction,210,2305,9.3765,12.4234,2023,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-006,Demonstration Energy Project 006,Cross River,Clean cooking pilot,Planned,247,2736,6.0381,8.38,2024,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-007,Demonstration Energy Project 007,Imo,Grid extension,Needs verification,284,3167,5.497,7.1338,2025,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-008,Demonstration Energy Project 008,Kwara,Solar mini-grid,Operational,321,3598,8.9169,4.4874,2026,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-009,Demonstration Energy Project 009,Oyo,Public facility solar,Under construction,358,4029,7.3525,3.847,2018,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-010,Demonstration Energy Project 010,FCT,Clean cooking pilot,Planned,395,4460,9.0765,7.3236,2019,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-011,Demonstration Energy Project 011,Benue,Grid extension,Needs verification,432,4891,7.3619,8.6904,2020,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-012,Demonstration Energy Project 012,Enugu,Solar mini-grid,Operational,469,5322,6.5084,7.5214,2021,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-013,Demonstration Energy Project 013,Kebbi,Public facility solar,Under construction,506,5753,12.5289,4.1975,2022,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-014,Demonstration Energy Project 014,Ondo,Clean cooking pilot,Planned,543,6184,7.1758,5.2353,2023,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-015,Demonstration Energy Project 015,Yobe,Grid extension,Needs verification,580,6615,12.2439,12.016,2024,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-016,Demonstration Energy Project 016,Bauchi,Solar mini-grid,Operational,617,7046,10.2908,9.9192,2025,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-017,Demonstration Energy Project 017,Edo,Public facility solar,Under construction,654,7477,6.5244,5.9987,2026,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-018,Demonstration Energy Project 018,Kano,Clean cooking pilot,Planned,691,7908,12.0272,8.4919,2018,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-019,Demonstration Energy Project 019,Niger,Grid extension,Needs verification,728,8339,9.9809,5.5233,2019,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-020,Demonstration Energy Project 020,Sokoto,Solar mini-grid,Operational,765,8770,13.0809,5.1976,2020,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-021,Demonstration Energy Project 021,Akwa Ibom,Public facility solar,Under construction,802,9201,4.9763,7.9085,2021,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-022,Demonstration Energy Project 022,Delta,Clean cooking pilot,Planned,839,9632,5.4825,5.8987,2022,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-023,Demonstration Energy Project 023,Jigawa,Grid extension,Needs verification,26,10063,12.203,9.5866,2023,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-024,Demonstration Energy Project 024,Lagos,Solar mini-grid,Operational,63,10494,6.5244,3.4292,2024,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-025,Demonstration Energy Project 025,Plateau,Public facility solar,Under construction,100,10925,9.2432,9.5929,2025,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-026,Demonstration Energy Project 026,Abia,Clean cooking pilot,Planned,137,11356,5.4809,7.6247,2026,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-027,Demonstration Energy Project 027,Borno,Grid extension,Needs verification,174,11787,11.9083,13.05,2018,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-028,Demonstration Energy Project 028,Gombe,Solar mini-grid,Operational,211,218,10.2147,11.0923,2019,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-029,Demonstration Energy Project 029,Kogi,Public facility solar,Under construction,248,649,7.75,6.6833,2020,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-030,Demonstration Energy Project 030,Osun,Clean cooking pilot,Planned,285,1080,7.5379,4.495,2021,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-031,Demonstration Energy Project 031,Zamfara,Grid extension,Needs verification,322,1511,12.1704,6.6641,2022,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-032,Demonstration Energy Project 032,Bayelsa,Solar mini-grid,Operational,359,1942,4.8928,5.9237,2023,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-033,Demonstration Energy Project 033,Ekiti,Public facility solar,Under construction,396,2373,7.7688,5.36,2024,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-034,Demonstration Energy Project 034,Katsina,Clean cooking pilot,Planned,433,2804,13.0658,7.6768,2025,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-035,Demonstration Energy Project 035,Ogun,Grid extension,Needs verification,470,3235,7.0725,3.4619,2026,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-036,Demonstration Energy Project 036,Taraba,Solar mini-grid,Operational,507,3666,8.8432,11.2596,2018,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-037,Demonstration Energy Project 037,Anambra,Public facility solar,Under construction,544,4097,6.1959,6.9929,2019,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-038,Demonstration Energy Project 038,Ebonyi,Clean cooking pilot,Planned,581,4528,6.2649,7.9637,2020,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-039,Demonstration Energy Project 039,Kaduna,Grid extension,Needs verification,618,4959,10.5355,7.3915,2021,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-040,Demonstration Energy Project 040,Nasarawa,Solar mini-grid,Operational,655,5390,8.5878,8.3,2022,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-041,Demonstration Energy Project 041,Rivers,Public facility solar,Under construction,692,5821,4.8906,7.0748,2023,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-042,Demonstration Energy Project 042,Adamawa,Clean cooking pilot,Planned,729,6252,9.2515,12.4484,2024,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-043,Demonstration Energy Project 043,Cross River,Grid extension,Needs verification,766,6683,5.9131,8.405,2025,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-044,Demonstration Energy Project 044,Imo,Solar mini-grid,Operational,803,7114,5.547,7.1588,2026,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-045,Demonstration Energy Project 045,Kwara,Public facility solar,Under construction,840,7545,8.9669,4.2874,2018,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-046,Demonstration Energy Project 046,Oyo,Clean cooking pilot,Planned,27,7976,7.4025,3.872,2019,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-047,Demonstration Energy Project 047,FCT,Grid extension,Needs verification,64,8407,9.1265,7.3486,2020,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-048,Demonstration Energy Project 048,Benue,Solar mini-grid,Operational,101,8838,7.4119,8.7154,2021,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-049,Demonstration Energy Project 049,Enugu,Public facility solar,Under construction,138,9269,6.3834,7.5464,2022,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-050,Demonstration Energy Project 050,Kebbi,Clean cooking pilot,Planned,175,9700,12.4039,4.2225,2023,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-051,Demonstration Energy Project 051,Ondo,Grid extension,Needs verification,212,10131,7.2258,5.2603,2024,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-052,Demonstration Energy Project 052,Yobe,Solar mini-grid,Operational,249,10562,12.2939,12.041,2025,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-053,Demonstration Energy Project 053,Bauchi,Public facility solar,Under construction,286,10993,10.3408,9.9442,2026,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-054,Demonstration Energy Project 054,Edo,Clean cooking pilot,Planned,323,11424,6.5744,5.7987,2018,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-055,Demonstration Energy Project 055,Kano,Grid extension,Needs verification,360,11855,12.0772,8.5169,2019,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-056,Demonstration Energy Project 056,Niger,Solar mini-grid,Operational,397,286,9.8559,5.5483,2020,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-057,Demonstration Energy Project 057,Sokoto,Public facility solar,Under construction,434,717,12.9559,5.2226,2021,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-058,Demonstration Energy Project 058,Akwa Ibom,Clean cooking pilot,Planned,471,1148,5.0263,7.9335,2022,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-059,Demonstration Energy Project 059,Delta,Grid extension,Needs verification,508,1579,5.5325,5.9237,2023,SYNTHETIC - fictional demonstration record
+NEIP-DEMO-060,Demonstration Energy Project 060,Jigawa,Solar mini-grid,Operational,545,2010,12.253,9.6116,2024,SYNTHETIC - fictional demonstration record
