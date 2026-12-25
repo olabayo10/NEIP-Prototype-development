@@ -146,13 +146,14 @@ npm install
 Create a `.env` file inside `neip-backend`:
 
 ```env
-DB_USER=postgres
-DB_HOST=localhost
-DB_NAME=neip.database
-DB_PASSWORD=password
+DB_USER=your_database_user
+DB_HOST=your_database_host
+DB_NAME=your_database_name
+DB_PASSWORD=your_database_password
 DB_PORT=5432
+DB_SSL=true
 PORT=5000
-ADMIN_TOKEN=secret.token
+ADMIN_TOKEN=your_admin_token
 ```
 
 
