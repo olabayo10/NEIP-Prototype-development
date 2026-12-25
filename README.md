@@ -8,6 +8,13 @@ The platform provides an interactive dashboard for exploring energy indicators, 
 
 Important: The current dataset contains synthetic and fictional demonstration records for software development and testing. It does not represent official Nigerian energy statistics.
 
+## Live Demo
+
+Explore the deployed NEIP dashboard:
+
+https://neip-energy-dashboard.vercel.app/
+
+
 ## Key Features
 
 ### Public Dashboard
@@ -34,15 +41,18 @@ Important: The current dataset contains synthetic and fictional demonstration re
 ## Technology Stack
 
 | Component | Technology |
-| Frontend | HTML, CSS, JavaScript, React |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
 | Backend | Node.js, Express.js |
 | Database | PostgreSQL |
-| Geospatial database | PostGIS |
-| Interactive maps | Leaflet |
-| Map data | OpenStreetMap |
-| Data processing | SheetJS (XLSX) |
-| File uploads | Multer |
-| Database connection | Node PostgreSQL (`pg`) |
+| Geospatial Support | PostGIS |
+| Interactive Maps | Leaflet |
+| Map Data | OpenStreetMap |
+| Data Processing | SheetJS (XLSX) |
+| File Uploads | Multer |
+| API Communication | REST API |
+| Hosting | Vercel and Render |
+| Version Control | Git and GitHub |
 
 ## Project Structure
 
